@@ -574,7 +574,7 @@
   // --- Backup Export / Import ---
   function exportBackup() {
     const payload = {
-      app: 'Selah',
+      app: 'The Boibible',
       version: 1,
       exportedAt: new Date().toISOString(),
       data: state
@@ -583,7 +583,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `selah-backup-${getTodayKey()}.json`;
+    a.download = `the-boibible-backup-${getTodayKey()}.json`;
     a.click();
     URL.revokeObjectURL(url);
     document.getElementById('backup-feedback').textContent = 'Backup downloaded.';

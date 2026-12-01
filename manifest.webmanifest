@@ -1,6 +1,6 @@
 {
-  "name": "Selah — Daily Personal Prayer",
-  "short_name": "Selah",
+  "name": "The Boibible",
+  "short_name": "The Boibible",
   "description": "A quiet, personal daily prayer and reflection sanctuary.",
   "start_url": "./index.html",
   "display": "standalone",
