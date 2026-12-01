@@ -1,0 +1,1099 @@
+:root {
+  /* Dawn (Light) Palette */
+  --bg: #FAF6F0;
+  --bg-subtle: #F3ECE2;
+  --surface: #FFFDF9;
+  --surface-hover: #FAF4EB;
+  --border: rgba(44, 37, 32, 0.1);
+  --border-strong: rgba(44, 37, 32, 0.18);
+  --ink: #2C2520;
+  --ink-secondary: #6E6359;
+  --ink-muted: #988C80;
+  --accent: #A66B43;
+  --accent-soft: rgba(166, 107, 67, 0.12);
+  --accent-hover: #8E5835;
+  --sage: #4E7254;
+  --sage-soft: rgba(78, 114, 84, 0.13);
+  --danger: #A6443E;
+  --shadow-sm: 0 2px 10px rgba(44, 37, 32, 0.04);
+  --shadow-md: 0 12px 32px rgba(44, 37, 32, 0.07);
+  --backdrop: rgba(24, 21, 18, 0.45);
+
+  --font-serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --prayer-size: 1.24rem;
+  --prayer-line: 1.82;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+[data-theme="vespers"] {
+  --bg: #171412;
+  --bg-subtle: #1F1B18;
+  --surface: #221E1A;
+  --surface-hover: #2A2520;
+  --border: rgba(237, 230, 220, 0.09);
+  --border-strong: rgba(237, 230, 220, 0.18);
+  --ink: #EDE6DC;
+  --ink-secondary: #B1A69A;
+  --ink-muted: #7F7469;
+  --accent: #D4A373;
+  --accent-soft: rgba(212, 163, 115, 0.14);
+  --accent-hover: #E0B488;
+  --sage: #80A986;
+  --sage-soft: rgba(128, 169, 134, 0.15);
+  --danger: #D97A73;
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.36);
+  --backdrop: rgba(8, 7, 6, 0.72);
+}
+
+[data-font-size="large"] {
+  --prayer-size: 1.42rem;
+  --prayer-line: 1.85;
+}
+
+[data-font-size="xlarge"] {
+  --prayer-size: 1.62rem;
+  --prayer-line: 1.88;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Layout */
+.app-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+  min-height: 100vh;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.brand-mark {
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-subtle);
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.nav-tab {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+}
+
+.nav-tab.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Icon & Button Primitives */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-btn-sm {
+  width: 30px;
+  height: 30px;
+  font-size: 0.85rem;
+}
+
+.icon-btn-sm svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Theme icon visibility */
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+[data-theme="vespers"] .icon-sun { display: block; }
+[data-theme="vespers"] .icon-moon { display: none; }
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #FFFDF9;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+[data-theme="vespers"] .primary-btn {
+  color: #171412;
+}
+
+.primary-btn:hover {
+  background: var(--accent-hover);
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.ghost-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.ghost-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.text-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.text-btn:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.danger-text-btn {
+  border: none;
+  background: transparent;
+  color: var(--danger);
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.danger-text-btn:hover {
+  background: rgba(166, 68, 62, 0.1);
+}
+
+/* Starter Banner */
+.starter-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 22px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(166, 107, 67, 0.22);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+/* Views */
+.view {
+  display: none;
+  animation: fadeUp 0.25s ease;
+}
+
+.view.is-active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Today Header */
+.today-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.today-greeting {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.today-date {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+/* Daily Prayer Card */
+.prayer-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 34px 26px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 18px;
+}
+
+.prayer-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.prayer-tag {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.prayer-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.prayer-counter {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  min-width: 48px;
+  text-align: center;
+}
+
+.prayer-title {
+  margin: 0 0 20px;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.prayer-body {
+  font-family: var(--font-serif);
+  font-size: var(--prayer-size);
+  line-height: var(--prayer-line);
+  color: var(--ink);
+  white-space: pre-wrap;
+  margin-bottom: 28px;
+}
+
+.prayer-body p {
+  margin: 0 0 1.05em;
+}
+
+.prayer-body p:last-child {
+  margin-bottom: 0;
+}
+
+.prayer-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.checkin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.checkin-btn:hover {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.checkin-btn.is-done {
+  border-color: transparent;
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.checkin-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Rhythm / Streak Card */
+.rhythm-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rhythm-stats {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.rhythm-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.rhythm-value {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.rhythm-label {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.rhythm-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+}
+
+.week-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-dot-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.day-dot-label {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.day-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.day-dot.is-today {
+  border-color: var(--accent);
+}
+
+.day-dot.is-done {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+/* Reflection Card */
+.reflection-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.reflection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.reflection-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.save-status {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.reflection-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 96px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.reflection-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+/* Empty State */
+.empty-card {
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 44px 24px;
+  margin-bottom: 18px;
+}
+
+.empty-card h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.empty-card p {
+  color: var(--ink-secondary);
+  margin: 0 0 20px;
+}
+
+/* Section Headers */
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+}
+
+.section-subtitle {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+/* Library Controls */
+.library-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.text-input, .select-input {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.92rem;
+  transition: border-color 0.18s ease;
+}
+
+.text-input:focus, .select-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.select-input {
+  width: auto;
+  min-width: 150px;
+}
+
+.tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.16s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.filter-pill.is-active {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+/* Prayers List */
+.prayers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prayer-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease;
+}
+
+.prayer-item.is-paused {
+  opacity: 0.68;
+}
+
+.prayer-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.prayer-item-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prayer-item-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.prayer-badge {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.prayer-badge.is-tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.prayer-item-preview {
+  margin: 0 0 14px;
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+
+.prayer-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.prayer-item-order {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.prayer-item-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Journal List */
+.journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.journal-entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.journal-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.journal-date {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.journal-prayer-ref {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.journal-note {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.journal-checked-only {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--sage);
+}
+
+/* Quiet Reading Mode */
+.quiet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  overflow-y: auto;
+  animation: quietFade 0.35s ease;
+}
+
+@keyframes quietFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.quiet-exit {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.quiet-exit:hover {
+  opacity: 1;
+  color: var(--ink);
+}
+
+.quiet-container {
+  max-width: 580px;
+  width: 100%;
+  text-align: left;
+  padding: 36px 0;
+}
+
+.quiet-tag {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.quiet-title {
+  margin: 0 0 26px;
+  font-family: var(--font-serif);
+  font-size: 2.15rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.quiet-body {
+  font-family: var(--font-serif);
+  font-size: calc(var(--prayer-size) + 0.14rem);
+  line-height: 1.9;
+  color: var(--ink);
+  white-space: pre-wrap;
+  margin-bottom: 40px;
+}
+
+.quiet-footer {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.field-hint {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.prayer-textarea {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  gap: 10px;
+}
+
+.modal-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Settings */
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.setting-label {
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+
+.setting-desc {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2px 0;
+}
+
+.backup-section p {
+  margin: 4px 0 12px;
+}
+
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.file-label {
+  cursor: pointer;
+}
+
+.backup-feedback {
+  margin: 10px 0 0;
+  font-size: 0.84rem;
+  color: var(--sage);
+  min-height: 1.2em;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 0 14px 48px;
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+    padding: 16px 0 14px;
+    margin-bottom: 20px;
+  }
+
+  .nav-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-tab {
+    flex: 1;
+    text-align: center;
+  }
+
+  .prayer-card {
+    padding: 24px 20px 20px;
+  }
+
+  .prayer-title {
+    font-size: 1.55rem;
+  }
+
+  .prayer-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .checkin-btn {
+    justify-content: center;
+  }
+
+  .setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .select-input {
+    width: 100%;
+  }
+}

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF6F0" id="meta-theme-color" />
+  <title>Selah — Daily Personal Prayer</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">Selah</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab is-active" data-view="today" type="button">Today</button>
+        <button class="nav-tab" data-view="prayers" type="button">Prayers</button>
+        <button class="nav-tab" data-view="journal" type="button">Reflections</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-theme-toggle" type="button" title="Switch Dawn / Vespers theme" aria-label="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-settings" type="button" title="Settings & Backup" aria-label="Settings and Backup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Starter Banner (shown only while example prayers exist and not dismissed) -->
+      <div class="starter-banner" id="starter-banner" hidden>
+        <div class="starter-banner-text">
+          <strong>Welcome to your daily space.</strong> These two starter prayers are placeholders — edit them in <button class="link-btn" id="btn-banner-prayers" type="button">Prayers</button> to replace them with your own.
+        </div>
+        <button class="icon-btn icon-btn-sm" id="btn-dismiss-banner" type="button" aria-label="Dismiss welcome message">✕</button>
+      </div>
+
+      <!-- VIEW: TODAY -->
+      <section class="view is-active" id="view-today" aria-label="Today's Prayer">
+        <div class="today-header">
+          <div>
+            <p class="today-greeting" id="today-greeting">Good morning</p>
+            <p class="today-date" id="today-date"></p>
+          </div>
+          <button class="ghost-btn" id="btn-quiet-mode" type="button" title="Enter calm reading mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Quiet Mode</span>
+          </button>
+        </div>
+
+        <!-- Daily Prayer Card -->
+        <article class="prayer-card" id="today-prayer-card">
+          <div class="prayer-card-meta">
+            <span class="prayer-tag" id="today-prayer-tag">Daily</span>
+            <div class="prayer-switcher" id="prayer-switcher">
+              <button class="icon-btn icon-btn-sm" id="btn-prev-prayer" type="button" title="Previous prayer" aria-label="Previous prayer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <span class="prayer-counter" id="today-prayer-counter">1 of 2</span>
+              <button class="icon-btn icon-btn-sm" id="btn-next-prayer" type="button" title="Next prayer" aria-label="Next prayer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <h1 class="prayer-title" id="today-prayer-title"></h1>
+          <div class="prayer-body" id="today-prayer-body"></div>
+
+          <div class="prayer-card-footer">
+            <button class="checkin-btn" id="btn-checkin" type="button">
+              <span class="checkin-icon" aria-hidden="true">○</span>
+              <span class="checkin-label">Mark as read today</span>
+            </button>
+            <button class="text-btn" id="btn-edit-today-prayer" type="button">Edit prayer</button>
+          </div>
+        </article>
+
+        <!-- Empty State (if user deletes all prayers) -->
+        <div class="empty-card" id="today-empty" hidden>
+          <h2>Your sanctuary is ready</h2>
+          <p>Add your first personal prayer to begin your daily rotation.</p>
+          <button class="primary-btn" id="btn-empty-add" type="button">Write a prayer</button>
+        </div>
+
+        <!-- Gentle Rhythm / Streak Strip -->
+        <section class="rhythm-card" aria-label="Daily rhythm">
+          <div class="rhythm-stats">
+            <div class="rhythm-stat">
+              <span class="rhythm-value" id="stat-streak">0</span>
+              <span class="rhythm-label">day rhythm</span>
+            </div>
+            <div class="rhythm-divider" aria-hidden="true"></div>
+            <div class="rhythm-stat">
+              <span class="rhythm-value" id="stat-total">0</span>
+              <span class="rhythm-label">days visited</span>
+            </div>
+          </div>
+          <div class="week-dots" id="week-dots" aria-label="Last 7 days"></div>
+        </section>
+
+        <!-- Daily Reflection Note -->
+        <section class="reflection-card" aria-label="Daily reflection">
+          <div class="reflection-header">
+            <label for="reflection-input" class="reflection-title">Today's Reflection</label>
+            <span class="save-status" id="reflection-status">Saved locally</span>
+          </div>
+          <textarea
+            id="reflection-input"
+            class="reflection-input"
+            rows="4"
+            placeholder="Write a brief thought, intention, or word of gratitude for today..."
+          ></textarea>
+        </section>
+      </section>
+
+      <!-- VIEW: PRAYERS LIBRARY -->
+      <section class="view" id="view-prayers" aria-label="Your Prayers">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Your Prayers</h1>
+            <p class="section-subtitle">Active prayers rotate automatically each day.</p>
+          </div>
+          <button class="primary-btn" id="btn-new-prayer" type="button">+ New Prayer</button>
+        </div>
+
+        <div class="library-controls">
+          <input type="search" id="prayer-search" class="text-input" placeholder="Search prayers or intentions..." aria-label="Search prayers" />
+          <div class="tag-filter" id="tag-filter" role="group" aria-label="Filter by intention"></div>
+        </div>
+
+        <div class="prayers-list" id="prayers-list"></div>
+      </section>
+
+      <!-- VIEW: REFLECTIONS JOURNAL -->
+      <section class="view" id="view-journal" aria-label="Reflections Journal">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Reflections</h1>
+            <p class="section-subtitle">Your past notes and daily check-ins, stored privately on this device.</p>
+          </div>
+        </div>
+
+        <div class="journal-list" id="journal-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- QUIET READING MODE OVERLAY -->
+  <div class="quiet-overlay" id="quiet-overlay" hidden aria-modal="true" role="dialog" aria-label="Quiet reading mode">
+    <button class="quiet-exit" id="btn-quiet-exit" type="button" aria-label="Exit quiet mode">Exit Quiet Mode</button>
+    <div class="quiet-container">
+      <p class="quiet-tag" id="quiet-tag"></p>
+      <h1 class="quiet-title" id="quiet-title"></h1>
+      <div class="quiet-body" id="quiet-body"></div>
+      <div class="quiet-footer">
+        <button class="checkin-btn" id="btn-quiet-checkin" type="button">
+          <span class="checkin-icon" aria-hidden="true">○</span>
+          <span class="checkin-label">Mark as read today</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRAYER EDITOR MODAL -->
+  <div class="modal-backdrop" id="prayer-modal" hidden aria-modal="true" role="dialog" aria-labelledby="prayer-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="prayer-modal-title">New Prayer</h2>
+        <button class="icon-btn icon-btn-sm" id="btn-close-prayer-modal" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="prayer-form" class="modal-form">
+        <input type="hidden" id="edit-prayer-id" />
+        <div class="field">
+          <label for="input-prayer-title">Title</label>
+          <input type="text" id="input-prayer-title" class="text-input" placeholder="e.g., Morning Grounding" required maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="input-prayer-tag">Intention / Tag <span class="field-hint">(optional)</span></label>
+          <input type="text" id="input-prayer-tag" class="text-input" placeholder="e.g., Grounding, Gratitude, Evening, Strength" maxlength="32" />
+        </div>
+        <div class="field">
+          <label for="input-prayer-body">Prayer</label>
+          <textarea id="input-prayer-body" class="text-input prayer-textarea" rows="8" placeholder="Write your prayer here. Blank lines create quiet pauses between stanzas..." required></textarea>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="input-prayer-active" checked />
+          <span>Include in daily rotation</span>
+        </label>
+        <div class="modal-actions">
+          <button class="danger-text-btn" id="btn-delete-prayer" type="button" hidden>Delete</button>
+          <div class="modal-actions-right">
+            <button class="ghost-btn" id="btn-cancel-prayer" type="button">Cancel</button>
+            <button class="primary-btn" type="submit">Save Prayer</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SETTINGS & BACKUP MODAL -->
+  <div class="modal-backdrop" id="settings-modal" hidden aria-modal="true" role="dialog" aria-labelledby="settings-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">Settings & Backup</h2>
+        <button class="icon-btn icon-btn-sm" id="btn-close-settings" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Atmosphere</div>
+            <div class="setting-desc">Auto shifts between Dawn (day) and Vespers (evening).</div>
+          </div>
+          <select id="select-theme" class="select-input">
+            <option value="auto">Auto</option>
+            <option value="dawn">Dawn (Light)</option>
+            <option value="vespers">Vespers (Dark)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Reading Size</div>
+            <div class="setting-desc">Adjust prayer typography for comfortable reading.</div>
+          </div>
+          <select id="select-font-size" class="select-input">
+            <option value="normal">Comfortable</option>
+            <option value="large">Large</option>
+            <option value="xlarge">Extra Large</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Daily Rotation</div>
+            <div class="setting-desc">How your active prayers advance each day.</div>
+          </div>
+          <select id="select-rotation" class="select-input">
+            <option value="cycle">In Order (Cycle)</option>
+            <option value="shuffle">Daily Shuffle</option>
+          </select>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="backup-section">
+          <div class="setting-label">Your Data (Private & Local)</div>
+          <p class="setting-desc">Everything stays in your browser. Export a backup anytime to keep a copy or move to another device.</p>
+          <div class="backup-actions">
+            <button class="ghost-btn" id="btn-export" type="button">Export JSON Backup</button>
+            <label class="ghost-btn file-label">
+              Import Backup
+              <input type="file" id="input-import" accept="application/json,.json" hidden />
+            </label>
+          </div>
+          <p class="backup-feedback" id="backup-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
